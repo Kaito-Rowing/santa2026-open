@@ -1,42 +1,49 @@
 # Architecture
 
-[Home](../README.md) · [Methodology](methodology.md) · [Demo](../demo/README.md)
+[Home](../README.md) · [Methodology](methodology.md) · [Reliability](reliability.md) · [Research snapshot](research-snapshot.md)
 
 ![Conceptual architecture](../assets/architecture.svg)
 
-## Design objective
+## Why build a research system?
 
-The system is an experimental loop for an ongoing combinatorial optimization challenge. Its purpose is to explore algorithmic changes under measurable conditions while avoiding a direct path from an AI suggestion or intermediate search result to the accepted competition artifact.
+A language-model response, a search result and a verified executable artifact are different kinds of evidence. A finite-register optimization problem makes this distinction especially important: a short abstract graph may require extra instructions when converted into a legal register program. Accordingly, the system separates research decisions from competition acceptance, and model-assisted design from the consumption of compute.
 
-This document describes responsibilities, not the implementation, scheduling policy or solver strategy. The public demo is an educational analogue, not a copy of any production component.
+## Two experimental planes
 
-## Components and boundaries
-
-| Component | Input (conceptual) | Output (conceptual) | Boundary |
+| Plane | Inputs (conceptual) | Outputs | Boundary |
 | --- | --- | --- | --- |
-| Design lane | Previous evidence and research question | Candidate implementation and experiment record | No direct acceptance authority |
-| Search lane | Work description and available compute | Candidate artifact | No direct acceptance authority |
-| Independent verification | Candidate plus applicable constraints | Validity, comparable cost and acceptance decision | Recompute rather than trust the claimed result |
-| Accepted archive | Verified improvement | Accepted artifact and provenance | Distinguish accepted from proposed |
-| Observation layer | Recorded measurements and outcomes | Research summaries | Read-only with respect to the experiment state |
+| Design and evaluation | Research questions, archived evidence, eligible parent artifacts | Candidate implementations, generation records and comparable measurements | No direct authority to replace competition artifacts |
+| Opportunistic search | Evaluated artifacts, permitted work and available resources | Candidate artifacts and aggregate search observations | No direct authority to replace competition artifacts |
 
-## Lifecycle
+The second plane can work without initiating another AI design call. Resource coordination aims to make use of available capacity while yielding to prioritized work. Exact reservation rules, hardware identity, queue schema and scheduling heuristics are intentionally withheld.
 
-1. Formulate a hypothesis or allocate an exploration task.
-2. Evaluate the candidate within the relevant experimental boundary.
-3. Record its result, including failures or missing observations.
-4. Pass a candidate for independent validation if it is eligible for consideration.
-5. Accept only when validity and strict improvement are established.
-6. Use the accumulated evidence to inform subsequent experiments.
+## Technology and execution boundaries
 
-This is a conceptual lifecycle. It does not expose the actual order, timing, thresholds, resource reservation protocol or implementation details of the private system.
+The private system uses Python for coordination, C++ for candidate implementations, a restricted WebAssembly-based execution path, CPU/GPU worker processes, SQLite for research state, and Git for artifact provenance. Candidate builds use an isolated build environment. Compiled modules are evaluated through a fixed host interface with restricted imports and execution bounds.
 
-## Why separate the roles?
+This is a defense-in-depth design, not a claim that generated code is inherently safe. Public material does not document the sandbox profile, allowed imports, resource limits, deployment or bypass-relevant details.
 
-Algorithm design and search are not identical workloads. Separating their responsibilities makes it easier to reason about experimental comparisons, compute utilization and failures. Independent checking then provides a distinct correctness boundary even if a candidate's own evaluator is mistaken.
+## Generation lifecycle
 
-An observation pipeline is deliberately not the mechanism that accepts candidates. It should present evidence from recorded experiments, distinguish completed from incomplete measurements, and avoid changing the state it observes.
+![Generation cycle](../assets/evolution-cycle.svg)
 
-## Public demonstration
+The generation archive distinguishes candidates, evaluations, and promotions. Conceptually, a generation passes through these stages:
 
-The [synthetic demo](../demo/README.md) implements a very small single-process version of the acceptance contract: two scripted sources, two independent cost calculations, an incumbent and a decision record. It does not implement actual LLM inference, process isolation, scheduling, parallel computation or production persistence.
+1. **Evidence selection:** choose an experiment based on prior research records and eligible lineage information.
+2. **Design:** an available AI route proposes a hypothesis and implementation. Provider failures are recorded.
+3. **Build:** compile and run initial correctness checks under constrained conditions. Known build errors may receive bounded deterministic repair; harder errors can be returned for model-assisted repair.
+4. **Evaluate:** staged measurements screen weak or broken proposals before more expensive comparisons; held-out measurements are separated from design feedback.
+5. **Compare:** consider matching measurement conditions, parent measurements, and the difference between incomplete and valid complete observations.
+6. **Archive:** retain decisions, lineage and negative results. A generation marked promoted is a research state, not a competition-score claim.
+
+## Independent acceptance path
+
+The verification path checks an eligible candidate against the applicable arithmetic and register constraints and compares its result with the current accepted artifact. A strict improvement must be independently established. Candidate production, generation promotion, and competition-artifact acceptance are separate events.
+
+This separation also creates a clear provenance boundary: proposals and intermediate results can remain useful experimental evidence even when no valid improvement is accepted.
+
+## Observation plane
+
+The dashboard reads experiment records and accepted-artifact history, distinguishes the scopes of observations and renders summaries. Reads are bounded and rendering occurs outside the database transaction. The observer does not initiate computation, reserve workers or submit solutions.
+
+The architecture described here is a curated account of an evolving implementation. It omits specific algorithms, operational parameters, credentials, host details and competitive results.

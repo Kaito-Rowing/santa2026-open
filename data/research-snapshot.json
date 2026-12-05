@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "as_of_jst": "2026-12-06 00:01",
+  "kind": "curated-aggregate-snapshot",
+  "investigations": {
+    "proof_of_concept": 45,
+    "external_method_review": 1
+  },
+  "generations": {
+    "registered": 57,
+    "complete": 55,
+    "failed": 2,
+    "promoted": 39
+  },
+  "measurement_records": {
+    "whole_construction": 110,
+    "partial_graph": 7
+  },
+  "reported_design_routes": {
+    "routes": 2,
+    "calls": 53,
+    "saved_proposals": 44,
+    "qualified_builds": 34,
+    "completed_generations": 34,
+    "promoted_generations": 22
+  },
+  "dashboard_benchmark": {
+    "date_jst": "2026-12-05",
+    "cold_wall_seconds": 1.47,
+    "cached_wall_seconds": 0.28
+  },
+  "notes": [
+    "Snapshot of internal documentation, not a live feed or externally audited result.",
+    "Generation promotions include recorded seed promotions; promotion is not a competition improvement.",
+    "Measurement records are evaluation batches, not unique generations or individual problem executions.",
+    "Design-route counts cover the two routes listed in the snapshot; calls include retries. Route-level results are withheld.",
+    "Dashboard timing describes one documented local rendering observation; it is not an optimizer benchmark."
+  ]
+}

@@ -58,6 +58,7 @@ To reproduce the public SVG from the curated JSON (Node.js 20+):
 
 ```bash
 node scripts/render-snapshot.mjs > assets/research-snapshot.svg
+node --test scripts/snapshot.test.mjs
 ```
 
 For future updates, preserve the snapshot timestamp, verify the definitions, and publish only reviewed aggregate fields. Do not connect the public repository to the private dashboard automatically.

@@ -137,6 +137,6 @@ The demonstration uses scripted proposals, two implementations of the cost compu
 
 ---
 
-**Maintainer:** [Kaito-Rowing](https://github.com/Kaito-Rowing) · Independent graduate research / personal development project
+**Maintainer:** [Kaito-Rowing](https://github.com/Kaito-Rowing) · Independent research and personal software-development project
 
 **Status:** ongoing research · curated public snapshot. Not affiliated with Kaggle or any model provider. No leaderboard rank, optimizer speedup or claim of competitive superiority is made here.

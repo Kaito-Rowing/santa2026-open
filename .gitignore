@@ -1,0 +1,10 @@
+# Public demo has no dependencies or secrets.
+node_modules/
+.env
+.env.*
+*.log
+*.sqlite*
+data/
+submissions/
+private/
+.DS_Store

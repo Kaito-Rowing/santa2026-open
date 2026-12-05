@@ -1,0 +1,85 @@
+{
+  "kind": "synthetic-demo",
+  "workload": [
+    7,
+    14,
+    23,
+    38
+  ],
+  "baseline": 410,
+  "trials": [
+    {
+      "trial": 1,
+      "lane": "design",
+      "batch": 2,
+      "claimed": 252,
+      "verified": 252,
+      "decision": "accepted",
+      "best": 252
+    },
+    {
+      "trial": 2,
+      "lane": "search",
+      "batch": 4,
+      "claimed": 176,
+      "verified": 176,
+      "decision": "accepted",
+      "best": 176
+    },
+    {
+      "trial": 3,
+      "lane": "design",
+      "batch": 3,
+      "claimed": 203,
+      "verified": 203,
+      "decision": "not-better",
+      "best": 176
+    },
+    {
+      "trial": 4,
+      "lane": "search",
+      "batch": 8,
+      "claimed": 132,
+      "verified": 132,
+      "decision": "accepted",
+      "best": 132
+    },
+    {
+      "trial": 5,
+      "lane": "design",
+      "batch": 8,
+      "claimed": 132,
+      "verified": 132,
+      "decision": "not-better",
+      "best": 132
+    },
+    {
+      "trial": 6,
+      "lane": "search",
+      "batch": 0,
+      "claimed": null,
+      "verified": null,
+      "decision": "invalid",
+      "best": 132
+    },
+    {
+      "trial": 7,
+      "lane": "design",
+      "batch": 10,
+      "claimed": 1,
+      "verified": 140,
+      "decision": "mismatch",
+      "best": 132
+    },
+    {
+      "trial": 8,
+      "lane": "search",
+      "batch": 6,
+      "claimed": 160,
+      "verified": 160,
+      "decision": "not-better",
+      "best": 132
+    }
+  ],
+  "finalBest": 132
+}

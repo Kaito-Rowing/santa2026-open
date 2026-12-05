@@ -1,0 +1,29 @@
+name: Verify public artifacts
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test synthetic demo and public snapshot
+        run: node --test demo/demo.test.mjs scripts/snapshot.test.mjs
+      - name: Reproduce committed public assets
+        run: |
+          node demo/run.mjs > /tmp/demo.json
+          node demo/run.mjs --svg > /tmp/demo.svg
+          node scripts/render-snapshot.mjs > /tmp/snapshot.svg
+          cmp /tmp/demo.json demo/expected.json
+          cmp /tmp/demo.svg assets/demo-trajectory.svg
+          cmp /tmp/snapshot.svg assets/research-snapshot.svg
